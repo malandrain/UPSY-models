@@ -77,7 +77,8 @@ contains
               'Antarctic_Peninsula', 'Institute', 'Denman', 'Aurora_GL2300', &                ! Antarctica
               'Narsarsuaq','Nuuk','Jakobshavn','NGIS','Qaanaaq', &                            ! Greenland
               'Patagonia', &                                                                  ! Patagonia
-              'CalvMIP_quarter')                                                              ! Idealised
+              'CalvMIP_quarter', &
+              'Tunabreen')                                                              ! Idealised
           ! List of known regions of interest: these pass the test
         case default
           ! Region not found
@@ -102,6 +103,8 @@ contains
           ! Eurasia
 
           select case (name_ROI)
+            case ('Tunabreen')
+              call calc_polygon_Tunabreen( poly_ROI)
             case default
               ! Requested area not in this model domain; skip
               cycle
@@ -165,6 +168,8 @@ contains
               call calc_polygon_Denman_glacier( poly_ROI)
             case ('Aurora_GL2300')
               call calc_polygon_Aurora_GL2300( poly_ROI)
+            case ('Tunabreen')
+              call calc_polygon_Tunabreen( poly_ROI)
             case default
               ! Requested area not in this model domain; skip
               cycle

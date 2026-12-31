@@ -40,7 +40,7 @@ module mesh_ROI_polygons
   public :: calc_polygon_Institute_basin
   public :: calc_polygon_Denman_glacier
   public :: calc_polygon_Aurora_GL2300
-
+  public :: calc_polygon_Tunabreen
 contains
 
 subroutine calc_polygon_Pine_Island_Glacier( poly)
@@ -1999,5 +1999,47 @@ subroutine calc_polygon_Aurora_GL2300( poly)
   call finalise_routine( routine_name)
 
 end subroutine calc_polygon_Aurora_GL2300
+
+subroutine calc_polygon_Tunabreen( poly)
+  ! Return a polygon enveloping the Tunabreen glacier as defined 
+  ! as defined in RGI
+ 
+  ! In/output variables:
+  real(dp), dimension(:,:), allocatable, intent(out) :: poly
+
+  ! Local variables:
+  character(len=1024), parameter :: routine_name = 'calc_polygon_Tunabreen'
+
+  ! Add routine to path
+  call init_routine( routine_name)
+
+  allocate( poly( 21,2))
+
+  poly(  1,:) = [541947._dp, 8706850._dp]
+  poly(  2,:) = [541241._dp, 8720649._dp]
+  poly(  3,:) = [544148._dp, 8726905._dp]
+  poly(  4,:) = [545221._dp, 8736001._dp]
+  poly(  5,:) = [546728._dp, 8739010._dp]
+  poly(  6,:) = [550651._dp, 8742513._dp]
+  poly(  7,:) = [553971._dp, 8743714._dp]
+  poly(  8,:) = [557501._dp, 8743687._dp]
+  poly(  9,:) = [563153._dp, 8742263._dp]
+  poly( 10,:) = [569468._dp, 8738218._dp]
+  poly( 11,:) = [571874._dp, 8735749._dp]
+  poly( 12,:) = [575284._dp, 8724609._dp]
+  poly( 13,:) = [574453._dp, 8718035._dp]
+  poly( 14,:) = [571553._dp, 8713550._dp]
+  poly( 15,:) = [565496._dp, 8710112._dp]
+  poly( 16,:) = [563633._dp, 8703785._dp]
+  poly( 17,:) = [558830._dp, 8699140._dp]
+  poly( 18,:) = [555723._dp, 8697820._dp]
+  poly( 19,:) = [552354._dp, 8697609._dp]
+  poly( 20,:) = [548452._dp, 8698636._dp]
+  poly( 21,:) = [545123._dp, 8700890._dp]
+
+  ! Finalise routine path
+  call finalise_routine( routine_name)
+
+end subroutine calc_polygon_Tunabreen
 
 end module mesh_ROI_polygons
